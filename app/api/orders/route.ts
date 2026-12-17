@@ -1,13 +1,21 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { quote, money } from '../../../lib/catalog';
+import { validateCustomer } from '../../../lib/validation';
 export const runtime = 'nodejs';
 const headers = {'Cache-Control':'no-store, private, max-age=0'};
 const fail = (message:string,status:number) => NextResponse.json({success:false,message},{status,headers});
 export async function POST(request: Request) {
   try {
     if (!request.headers.get('content-type')?.includes('application/json')) return fail('Dữ liệu không hợp lệ.',415);
-    const raw = await request.text();
+    const origin = request.headers.get('origin');
+    if (origin && origin !== new URL(request.url).origin && origin !== `https://${request.headers.get('host')}`) return fail('Nguồn yêu cầu không hợp lệ.',403);
+    if (Number(request.headers.get('content-length')) > 12000) return fail('Dữ liệu quá dài.',413);
+    const reader = request.body?.getReader();
+    if (!reader) return fail('Dữ liệu không hợp lệ.',400);
+    const decoder = new TextDecoder(); let raw = '', size = 0;
+    while (true) { const {done,value} = await reader.read(); if(done) break; size += value.byteLength; if(size>12000){await reader.cancel();return fail('Dữ liệu quá dài.',413);} raw += decoder.decode(value,{stream:true}); }
+    raw += decoder.decode();
     if (raw.length>12000) return fail('Dữ liệu quá dài.',413);
     let data;
     try { data = JSON.parse(raw); } catch { return fail('Dữ liệu không hợp lệ.',400); }
@@ -18,7 +26,10 @@ export async function POST(request: Request) {
     if(order.items.length!==ids.length) return fail('Sản phẩm không còn khả dụng.',400);
     const field=(key:string)=>typeof customer?.[key]==='string'?customer[key].trim():'';
     const name=field('name'), email=field('email'), phone=field('phone'), note=field('note');
-    if(name.length<2 || name.length>100 || email.length>150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[+\d][\d .()-]{7,19}$/.test(phone) || note.length>500 || customer?.consent!==true) return fail('Vui lòng kiểm tra thông tin liên hệ và đồng ý gửi đơn.',400);
+    if (customer?.website !== undefined && customer.website !== '') return fail('Yêu cầu không hợp lệ.',400);
+    const errors = validateCustomer({name,email,phone,note});
+    if (Object.keys(errors).length) return fail(Object.values(errors)[0]!,400);
+    if (customer?.consent !== true) return fail('Vui lòng đồng ý gửi đơn.',400);
     const token=process.env.TELEGRAM_BOT_TOKEN, chatId=process.env.TELEGRAM_CHAT_ID;
     if(!token || !chatId) return fail('Kênh nhận đơn chưa được cấu hình. Vui lòng thử lại sau.',503);
     const id=randomUUID();

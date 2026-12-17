@@ -1,0 +1,20 @@
+[
+  {
+    "question": "Có cần cài Ollama không?",
+    "answer": "Các chức năng sử dụng mô hình ngôn ngữ local cần Ollama và model tương thích.",
+    "active": true,
+    "sort": 1
+  },
+  {
+    "question": "Có thể mua từng công cụ không?",
+    "answer": "Có. Bạn có thể chọn từng sản phẩm hoặc combo.",
+    "active": true,
+    "sort": 2
+  },
+  {
+    "question": "Thanh toán và nhận license thế nào?",
+    "answer": "Gửi đơn hàng và chờ cửa hàng liên hệ xác nhận thanh toán, cấp license.",
+    "active": true,
+    "sort": 3
+  }
+]

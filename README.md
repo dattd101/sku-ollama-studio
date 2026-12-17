@@ -38,3 +38,10 @@ Combo cố định theo ID subtitle, voice, ffmpeg. Giảm 25% trên đúng ba s
 
 ## Nhận diện
 Logo đen trắng: public/logo.svg; favicon: app/icon.svg (Next.js tự nhận). Nút sản phẩm thêm vào giỏ hàng, combo thêm ba ID cố định và giữ các sản phẩm đã chọn.
+
+## FAQ và kiểm tra checkout
+- Sửa `path-db/faq.xlsx`, sheet `FAQ`, giữ nguyên tiêu đề `question`, `answer`, `active`, `sort`. TRUE hiển thị, FALSE ẩn; sort tăng dần. Có thể bỏ trống active (TRUE) và sort (thứ tự dòng).
+- `npm run db:sync` chuyển cả hai file Excel sang JSON. `npm run dev` và `npm run build` tự đồng bộ. Push Excel và JSON lên GitHub để Vercel build lại.
+- Giá combo và chiết khấu 25% không đổi, chỉ bỏ câu quảng cáo trên landing page.
+- Checkout kiểm tra tên chữ Latin, Gmail (6–30 ký tự phần tài khoản, không alias +), số 10 chữ số theo dải đầu số Viettel/MobiFone/VinaPhone; ghi chú tối đa 300 ký tự. Không xác minh danh tính hay nhà mạng thực tế.
+- Không CAPTCHA; honeypot, giới hạn payload, kiểm tra origin và khóa submit chỉ hạn chế spam cơ bản, không thay thế rate limiting phân tán. Không lưu đơn hàng hoặc thông tin khách vào file/database. Hai biến Telegram giữ nguyên.
