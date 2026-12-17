@@ -1,0 +1,44 @@
+[
+  {
+    "id": "subtitle",
+    "name": "Subtitle AI",
+    "desc": "Dịch phụ đề tự nhiên, giữ nguyên mốc thời gian.",
+    "price": 299000,
+    "icon": "captions",
+    "features": [
+      "Dịch SRT / VTT với Ollama",
+      "Dịch theo ngữ cảnh",
+      "Xuất phụ đề đã dịch"
+    ],
+    "active": true,
+    "sort": 1
+  },
+  {
+    "id": "voice",
+    "name": "Vietnamese Voice",
+    "desc": "Bộ công cụ âm thanh dành riêng cho tiếng Việt.",
+    "price": 499000,
+    "icon": "audio",
+    "features": [
+      "Nhận dạng giọng nói tiếng Việt",
+      "Chuyển văn bản thành giọng nói",
+      "Chuẩn hóa văn bản với Ollama"
+    ],
+    "active": true,
+    "sort": 2
+  },
+  {
+    "id": "ffmpeg",
+    "name": "FFmpeg Studio",
+    "desc": "Xử lý video và âm thanh dễ dàng hơn.",
+    "price": 399000,
+    "icon": "film",
+    "features": [
+      "Chuyển đổi định dạng",
+      "Tách âm thanh, ghép phụ đề",
+      "Gợi ý lệnh FFmpeg bằng AI"
+    ],
+    "active": true,
+    "sort": 3
+  }
+]
